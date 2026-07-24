@@ -1,0 +1,5 @@
+"use client";
+import { Quote } from "lucide-react";
+import { useEffect, useState } from "react";
+import { testimonials } from "@/lib/content";
+export function Testimonials() { const [active,setActive]=useState(0); useEffect(()=>{const id=setInterval(()=>setActive(v=>(v+1)%testimonials.length),6000);return()=>clearInterval(id);},[]); const item=testimonials[active]; return <section className="section bg-[#312019] text-cream"><div className="mx-auto max-w-4xl text-center"><p className="eyebrow justify-center !text-gold">O que dizem</p><Quote className="mx-auto mt-12 text-gold" size={35}/><blockquote className="display mt-7 text-4xl leading-[1.05] md:text-6xl">“{item.quote}”</blockquote><p className="mt-10 text-xs font-bold uppercase tracking-[.15em]">{item.name} <span className="font-normal text-cream/45">— {item.role}</span></p><div className="mt-10 flex justify-center gap-2">{testimonials.map((_,i)=><button aria-label={`Depoimento ${i+1}`} onClick={()=>setActive(i)} className={`h-1.5 rounded-full transition-all ${i===active?"w-8 bg-gold":"w-1.5 bg-cream/35"}`} key={i}/>)}</div></div></section>; }
